@@ -1,12 +1,19 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/device.dart';
 import '../models/telemetry.dart';
 
 class ApiService {
-  // Use 10.0.2.2 for Android emulator to access localhost, or 127.0.0.1 for iOS
-  static final String baseUrl = Platform.isAndroid ? 'http://10.0.2.2:3000/api' : 'http://localhost:3000/api';
+  static String get baseUrl {
+    if (kIsWeb) {
+      return 'http://localhost:3000/api';
+    } else if (defaultTargetPlatform == TargetPlatform.android) {
+      return 'http://10.0.2.2:3000/api';
+    } else {
+      return 'http://localhost:3000/api';
+    }
+  }
 
   Future<List<Device>> getDevices() async {
     try {
@@ -17,7 +24,7 @@ class ApiService {
       }
       throw Exception('Failed to load devices');
     } catch (e) {
-      print('ApiError(getDevices): $e');
+      debugPrint('ApiError(getDevices): $e');
       return [];
     }
   }
@@ -31,7 +38,7 @@ class ApiService {
       }
       throw Exception('Failed to load telemetry');
     } catch (e) {
-      print('ApiError(getTelemetry): $e');
+      debugPrint('ApiError(getTelemetry): $e');
       return [];
     }
   }

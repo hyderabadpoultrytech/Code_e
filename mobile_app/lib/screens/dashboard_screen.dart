@@ -17,7 +17,44 @@ class DashboardScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
-            onPressed: () {},
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                builder: (BuildContext context) {
+                  return Container(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.refresh),
+                          title: const Text('Refresh Data'),
+                          onTap: () {
+                            Navigator.pop(context);
+                            // Assuming provider is in context: 
+                            // Provider.of<DashboardProvider>(context, listen: false).refresh();
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.info),
+                          title: const Text('About PoultryGuard Pro'),
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.close),
+                          title: const Text('Close'),
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
           )
         ],
       ),

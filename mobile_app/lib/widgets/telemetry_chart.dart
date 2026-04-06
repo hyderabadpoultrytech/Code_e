@@ -43,7 +43,7 @@ class TelemetryChart extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: const Color(0xFF1E1E1E),
-        border: Border.all(color: chartColor.withOpacity(0.3)),
+        border: Border.all(color: chartColor.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,7 +82,7 @@ class TelemetryChart extends StatelessWidget {
                     dotData: FlDotData(show: false),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: chartColor.withOpacity(0.2),
+                      color: chartColor.withValues(alpha: 0.2),
                     ),
                   ),
                 ],

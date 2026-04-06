@@ -14,7 +14,7 @@ final ThemeData darkTheme = ThemeData(
     onSurface: Colors.white,
     onBackground: Colors.white,
   ),
-  cardTheme: CardTheme(
+  cardTheme: CardThemeData(
     color: const Color(0xFF1E1E1E),
     elevation: 8,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
